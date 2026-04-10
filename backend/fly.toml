@@ -41,10 +41,7 @@ kill_timeout = "5s"
 [[mounts]]
   source = "quant_data"
   destination = "/data"
-  initial_size = "1gb"  # 可扩展到最大免费额度
-
-# 定时任务：监控检测（每 5 分钟）
-# 需要运行: flyctl machines run . --schedule "*/5 * * * *" -- command
+  initial_size = "1gb"
 
 # 资源配置（免费额度内）
 [[vm]]

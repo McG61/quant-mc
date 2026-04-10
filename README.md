@@ -261,11 +261,27 @@ FEISHU_SECRET=your_secret_key
 - [x] 批量操作
 - [x] 策略回测
 - [x] 多渠道通知
+- [x] 组合管理
+- [x] 监控规则引擎
+- [x] 智能通知
+- [x] 云部署支持
 - [ ] 分钟级K线数据
 - [ ] 北向资金监控
 - [ ] 融资融券数据
 - [ ] 回测结果持久化
-- [ ] Docker部署
+
+## 🚀 部署
+
+详见 [DEPLOY.md](./DEPLOY.md)
+
+**免费部署方案**：Fly.io（后端）+ Vercel（前端）
+
+| 组件 | 平台 | 费用 |
+|------|------|------|
+| 后端 API | Fly.io | 免费 |
+| 前端 | Vercel | 免费 |
+| 数据库 | Fly.io 持久化卷 | 免费 (1GB) |
+| CI/CD | GitHub Actions | 免费 |
 
 ## 📄 License
 

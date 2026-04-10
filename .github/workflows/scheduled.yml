@@ -1,0 +1,41 @@
+name: Scheduled Tasks
+
+on:
+  schedule:
+    # 每天凌晨 2 点执行数据同步测试
+    - cron: '0 18 * * *'  # UTC 18:00 = 北京时间 02:00
+  workflow_dispatch:
+
+jobs:
+  daily-sync-test:
+    name: Daily Sync Test
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      
+      - name: Install dependencies
+        working-directory: ./backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-asyncio
+      
+      - name: Run data sync test
+        working-directory: ./backend
+        run: |
+          python -c "from app.services.data_fetcher import *; print('Data fetcher OK')"
+          python -c "from app.services.enhanced_fetcher import *; print('Enhanced fetcher OK')"
+        env:
+          DATABASE_URL: sqlite:///./test.db
+      
+      - name: Clean up
+        run: |
+          rm -f ./backend/test.db

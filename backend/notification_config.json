@@ -1,0 +1,34 @@
+{
+  "wecom_enabled": false,
+  "wecom_webhook": null,
+  "dingtalk_enabled": false,
+  "dingtalk_webhook": null,
+  "dingtalk_secret": null,
+  "telegram_enabled": false,
+  "telegram_token": null,
+  "telegram_chat_id": null,
+  "email_enabled": false,
+  "smtp_host": null,
+  "smtp_port": 465,
+  "smtp_user": null,
+  "smtp_password": null,
+  "email_from": null,
+  "email_to": null,
+  "serverchan_enabled": false,
+  "serverchan_key": null,
+  "feishu_enabled": true,
+  "feishu_webhook": "https://open.feishu.cn/open-apis/bot/v2/hook/a2af636b-e064-47d8-872c-7aa5e3192c5d",
+  "feishu_secret": "ApwN5z0HWustxM318MRk2b",
+  "signal_channels": [
+    "feishu"
+  ],
+  "backtest_channels": [
+    "wecom",
+    "feishu",
+    "telegram"
+  ],
+  "notify_on_buy": true,
+  "notify_on_sell": true,
+  "quiet_hours_start": null,
+  "quiet_hours_end": null
+}
